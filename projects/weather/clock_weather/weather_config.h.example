@@ -1,0 +1,15 @@
+// Copy this file to weather_config.h (gitignored) and fill in your real values.
+#pragma once
+
+#define WIFI_SSID     "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+
+#define OWM_API_KEY   "YOUR_OPENWEATHERMAP_API_KEY"
+#define OWM_CITY      "Sao Paulo"
+#define OWM_UNITS     "metric"   // "metric"=C, "imperial"=F
+#define OWM_BASE_URL  "http://api.openweathermap.org/data/2.5/weather"
+#define TIMEZONE      "BRT3"     // Brazil: BRT3 | US ET: EST5EDT
+
+// NTP servers (Brazilian NIC.br pool by default)
+#define NTP_SERVER1   "a.ntp.br"
+#define NTP_SERVER2   "b.ntp.br"

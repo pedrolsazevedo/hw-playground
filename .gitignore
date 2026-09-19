@@ -1,0 +1,47 @@
+# --- ESP-IDF / esptool ---
+build/
+managed_components/
+dependencies.lock
+sdkconfig.old
+*.map
+tools/esp/dumps/*.bin
+tools/esp/logs/*.log
+tools/esp/logs/*.txt
+tools/esp/esp_manager/logs/*.log
+
+# --- Arduino ---
+*.ino.elf
+*.ino.map
+*.ino.bin
+*.ino.hex
+projects/weather/clock_weather/weather_config.h
+tools/msp432/esp32_remote_bitbang/wifi_config.h
+
+# --- OpenSCAD (regenerate from .scad source) ---
+projects/weather/enclosure/*.stl
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Android / Gradle (android/) ---
+.gradle/
+/local.properties
+.idea/
+*.iml
+.externalNativeBuild/
+.cxx/
+captures/
+*/build/
+
+# --- Editors / tools ---
+.vscode/
+.claude/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini

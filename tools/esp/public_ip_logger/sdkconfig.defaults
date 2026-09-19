@@ -1,0 +1,10 @@
+# Custom partition table adds a "storage" SPIFFS partition for the log file.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
+
+# This project's partition table (bootloader + 1MB app + 1MB SPIFFS log) is
+# just over 2MB, so it needs the 4MB flash chip these boards actually have
+# (matches the other esp32 projects in this repo).
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="4MB"

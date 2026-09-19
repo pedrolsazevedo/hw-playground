@@ -1,0 +1,6 @@
+// Copy this file to wifi_config.h (gitignored) and fill in your real values.
+#define WIFI_SSID     "your-ssid"
+#define WIFI_PASSWORD "your-password"
+
+// TCP port the ESP32 listens on for OpenOCD's remote_bitbang client.
+#define BITBANG_PORT 7777

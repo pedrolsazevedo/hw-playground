@@ -1,0 +1,38 @@
+menu "Public IP Logger Configuration"
+
+    config IP_LOGGER_WIFI_SSID
+        string "WiFi SSID"
+        default "myssid"
+        help
+            SSID of the WiFi network the ESP32 joins to reach the internet.
+
+    config IP_LOGGER_WIFI_PASSWORD
+        string "WiFi Password"
+        default "mypassword"
+        help
+            WPA2 password for the WiFi network above.
+
+    config IP_LOGGER_WIFI_MAX_RETRY
+        int "Max WiFi connect retries before rebooting"
+        default 10
+        help
+            Consecutive failed connection attempts allowed before the device
+            gives up and restarts itself to try again from a clean state.
+
+    config IP_LOGGER_POLL_INTERVAL_SEC
+        int "Public IP check interval (seconds)"
+        default 900
+        help
+            How often the device asks an external service for its current
+            public IP address. 900 = 15 minutes.
+
+    config IP_LOGGER_HEARTBEAT_INTERVAL_SEC
+        int "Force a log entry at least this often, even if unchanged (seconds)"
+        default 86400
+        help
+            A new line is always written when the public IP changes. This
+            setting also forces a line at this interval even when it hasn't,
+            as a liveness heartbeat. Set to 0 to only log on actual changes.
+            86400 = 24 hours.
+
+endmenu

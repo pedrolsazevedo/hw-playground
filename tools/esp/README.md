@@ -7,10 +7,14 @@ any specific firmware project in this repo.
 tools/esp/
 ├── serial_monitor.py   ← live serial console, logs to screen + file, auto-reconnects
 ├── flash_tool.py        ← download (dump) / upload (flash) a raw .bin via esptool
-├── esp_manager/           ← CLI + desktop GUI app: identify/flash/read/erase/monitor
 ├── dumps/                ← flash dump .bin files (git-ignore if these get large)
 └── logs/                 ← session logs from serial_monitor.py / flash_tool.py
 ```
+
+The CLI + desktop GUI app (identify/flash/read/erase/monitor, plus SWD
+debug-probe support) used to live here as `esp_manager/` — it's moved
+up to [`tools/board_manager/`](../board_manager/) and been renamed,
+since it now covers more than just ESP boards.
 
 Requires `esptool` and `pyserial` (`pip install esptool`, which pulls in pyserial).
 

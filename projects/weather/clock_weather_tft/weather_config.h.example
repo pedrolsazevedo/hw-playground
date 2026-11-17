@@ -1,0 +1,17 @@
+// Copy this file to weather_config.h and fill in your real values.
+// weather_config.h is gitignored -- it will never be committed.
+// (Same shape as clock_weather/weather_config.h.example -- if you already
+// have that filled in, you can just copy its contents over.)
+#pragma once
+
+#define WIFI_SSID     "your-ssid"
+#define WIFI_PASSWORD "your-password"
+
+#define OWM_API_KEY   "your-openweathermap-api-key"
+#define OWM_CITY      "Sao Paulo"
+#define OWM_UNITS     "metric"   // "metric" (C) or "imperial" (F)
+#define OWM_BASE_URL  "http://api.openweathermap.org/data/2.5/weather"
+
+#define TIMEZONE      "BRT3"     // POSIX TZ string
+#define NTP_SERVER1   "a.ntp.br"
+#define NTP_SERVER2   "b.ntp.br"

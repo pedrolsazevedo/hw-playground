@@ -1,2 +1,7 @@
 esptool>=5.4.0
 pyserial>=3.5
+
+# esp_manager's GUI also needs Tkinter -- not pip-installable, ships with
+# Python on Windows/macOS. On Linux, install via your package manager if
+# missing (e.g. `sudo apt install python3-tk` / `sudo dnf install
+# python3-tkinter`). See esp_manager/README.md for details.

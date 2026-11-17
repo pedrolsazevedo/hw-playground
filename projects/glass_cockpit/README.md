@@ -12,12 +12,24 @@ See [`CONTEXT.md`](CONTEXT.md) for current build status.
 
 ```
 esp32_firmware/
-├── glass_cockpit/              ← MPU6050 version (recommended for car)
+├── glass_cockpit/              ← MPU6050 + round GC9A01, generic ESP32, TFT_eSPI
 │   ├── glass_cockpit.ino
 │   └── tft_espi_config.h       ← TFT_eSPI setup instructions
+├── glass_cockpit_st7789v/      ← MPU6050 + ST7789V 240x320, this repo's ESP32-C3
+│   └── glass_cockpit_st7789v.ino
 └── glass_cockpit_wifi/         ← Galaxy Watch 4 version (WiFi UDP)
     └── glass_cockpit_wifi.ino
 ```
+
+`glass_cockpit_st7789v/` is a port of `glass_cockpit/` onto this repo's
+actual ESP32-C3 Super Mini + Estardyn ST7789V 240x320 hardware (the same
+board used by `projects/sensors/mpu6050/mpu6050_bargraph`), using
+`Adafruit_ST7789`/`Adafruit_MPU6050`/`Adafruit_GFX`'s `GFXcanvas16`
+instead of `TFT_eSPI`/register-level MPU6050/`TFT_eSprite`. Same
+rendering logic and features (complementary filter, flicker-free
+double-buffering, pitch ladder, bank indicator), landscape 320x240
+instead of round 240x240. See that folder's own `CHANGELOG.md` for the
+full list of what changed in the port.
 
 The Android/Wear OS companion apps live in [`android/`](android/):
 - `android/watch_app/wear_os/` — Wear OS app for Galaxy Watch 4

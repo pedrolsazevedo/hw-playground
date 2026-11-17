@@ -54,7 +54,7 @@ No level shifting needed — the ESP32 DevKitV1 and the MSP432P401R are both
 
 1. Copy `wifi_config.h.example` to `wifi_config.h` (gitignored) and fill in
    your real WiFi SSID/password.
-2. Flash the sketch to the ESP32 (arduino-cli, or `esp_manager`'s write
+2. Flash the sketch to the ESP32 (arduino-cli, or `board_manager`'s write
    command with a compiled `.bin`, or the Arduino IDE directly):
    ```
    arduino-cli compile --fqbn esp32:esp32:esp32 tools/msp432/esp32_remote_bitbang

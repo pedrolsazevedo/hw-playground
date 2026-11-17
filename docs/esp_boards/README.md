@@ -11,6 +11,8 @@ uses, what driver it needs, and how to identify/flash it. See
 | 1 | Wemos D1 Mini | CH340 | [CH340](#ch340) | ESP8266 (unconfirmed — sync failing) | Not responding to esptool; suspected burned. Manual bootloader entry (D3→GND) in progress — see [Troubleshooting](#troubleshooting) |
 | 2 | ESP32 DevKitV1 | CP2102 | [CP210x](#cp210x-cp2102--cp2104) | **ESP32-D0WDQ6** rev v1.0 (genuine, dual-core, WiFi+BT) | Working — COM6 |
 | 3 | NodeMCU V3 (label says "Install CH340G driver, use 9600bps") | CH340G | [CH340](#ch340) | **ESP8266EX**, WiFi, 160MHz | Working — COM4 |
+| 4 | YD-ESP32-S3 (YD-ESP32-23), board rev 2022-v1.3 v2356 | FTDI FT232R (on the **COM** port; the separate **USB** port is the chip's native USB-Serial/JTAG, no bridge chip) | [FTDI VCP](#ftdi-ft232r) | **ESP32-S3** (QFN56, rev v0.2), N16R8 — WiFi, BT 5 (LE), Dual Core + LP Core, 240MHz, 8MB embedded PSRAM | Working — COM6 (via the COM/FTDI port only — see [Troubleshooting](#troubleshooting) for why the native USB port doesn't work with esptool on this clone) |
+| 5 | ESP32 DevKitV1 (second unit — same silkscreen as board #2, but a distinct physical board: different chip revision and MAC) | CP2102 | [CP210x](#cp210x-cp2102--cp2104) | **ESP32-D0WD-V3** rev v3.1 (genuine, dual-core, WiFi+BT) | Working — COM4 |
 
 ## Specifications
 
@@ -24,6 +26,8 @@ means not yet queried.
 | 1 | ESP8266 (unconfirmed) | 1 | 160MHz | ~80KB usable | pending |
 | 2 | ESP32-D0WDQ6 | 2 | 240MHz | 520KB | **4MB** (confirmed via `flash-id`) |
 | 3 | ESP8266EX | 1 | 160MHz | ~80KB usable | **4MB** (confirmed via `flash-id`) |
+| 4 | ESP32-S3 (QFN56) | 2 + LP core | 240MHz | 512KB | **16MB** flash, **8MB** embedded PSRAM (confirmed via `flash-id`) |
+| 5 | ESP32-D0WD-V3 | 2 | 240MHz | 520KB | **4MB** (confirmed via `flash-id`) |
 
 MAC addresses and full esptool output for each confirmed board are in
 [`identification_log.md`](identification_log.md).
@@ -78,6 +82,22 @@ boards, and various Silicon-Labs-based modules.
   work, download the Windows VCP driver installer from the Silicon Labs
   page and run it (needs admin/UAC approval).
 
+### FTDI (FT232R)
+
+Found on the YD-ESP32-S3's **COM** port (board #4 above) — less common than
+CH340/CP210x on ESP clones, but used by this one.
+
+- Download: [FTDI VCP driver page](https://ftdichip.com/drivers/vcp-drivers/)
+  — get the "Setup Executable", not D2XX/D3XX (those skip the COM-port
+  abstraction entirely; esptool/pyserial need a real COM port, so VCP is
+  the right choice).
+- Showed up as Windows error **Code 52** ("Windows cannot verify the
+  digital signature for the drivers required for this device") until the
+  official signed VCP driver was installed — different failure mode than
+  CH340/CP210x's Code 28, same fix shape (install the vendor driver).
+- `tools/board_manager` can help find the right page automatically — see
+  `list-drivers` / `install-driver` in its README.
+
 ### Native USB (no separate bridge chip)
 
 ESP32-C3, ESP32-S3, and other newer chips can present a "USB Serial/JTAG"
@@ -117,3 +137,13 @@ built-in USB-CDC class driver). Shows up in Device Manager as
   (Arduino IDE Serial Monitor, PuTTY, another `esptool`/`arduino-cli`
   process) has the port open — only one process can hold a COM port at a
   time on Windows.
+- **Board has two USB-C ports (e.g. labeled "USB" and "COM" on the
+  YD-ESP32-S3, board #4)**: these are two different physical interfaces to
+  the same chip, not interchangeable. The native-USB port enumerates fine
+  (Espressif's own VID `303A`) but its auto-reset-into-bootloader circuit
+  wasn't reliable on this clone — esptool failed with `Invalid head of
+  packet (0x1B)` or `No serial data received` depending on reset strategy.
+  The UART/bridge-chip port (FTDI/CP210x/CH340, whichever the board has)
+  had working auto-reset and connected cleanly. If esptool won't sync on
+  one port of a dual-port board, try the other one before assuming the
+  board itself is bad.

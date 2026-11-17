@@ -7,7 +7,7 @@ sdkconfig.old
 tools/esp/dumps/*.bin
 tools/esp/logs/*.log
 tools/esp/logs/*.txt
-tools/esp/esp_manager/logs/*.log
+tools/board_manager/logs/*.log
 
 # --- Arduino ---
 *.ino.elf
@@ -15,6 +15,7 @@ tools/esp/esp_manager/logs/*.log
 *.ino.bin
 *.ino.hex
 projects/weather/clock_weather/weather_config.h
+projects/weather/clock_weather_tft/weather_config.h
 tools/msp432/esp32_remote_bitbang/wifi_config.h
 
 # --- OpenSCAD (regenerate from .scad source) ---
@@ -39,9 +40,14 @@ captures/
 
 # --- Editors / tools ---
 .vscode/
-.claude/
+.claude/*
+!.claude/skills/
 
 # --- OS ---
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Temp ---
+.tmp
+*.dat

@@ -22,10 +22,15 @@ More hardware projects will land under `projects/` as new modules arrive.
 ### [`tools/esp/`](tools/esp/) — ESP dev tools
 General-purpose scripts and example firmware for ESP8266/ESP32 bring-up:
 a serial monitor with screen+file logging, a flash read/write wrapper, an
-I2C bus scanner, ESP-IDF examples (`hello_world`, `blink_button_test`,
-`public_ip_logger`), and [`esp_manager/`](tools/esp/esp_manager/) — a
-CLI + desktop GUI app for identifying/flashing/reading/erasing boards,
-cross-platform (Windows/Linux).
+I2C bus scanner, and ESP-IDF examples (`hello_world`, `blink_button_test`,
+`public_ip_logger`).
+
+### [`tools/board_manager/`](tools/board_manager/) — Board manager
+CLI + desktop GUI app for identifying/flashing/reading/erasing ESP8266/
+ESP32 boards over USB serial, plus SWD/CMSIS-DAP debug-probe operations
+(connect/flash a target via OpenOCD, e.g. a Raspberry Pi Debug Probe
+talking to a TI MSP432/Tiva-C board) — cross-platform (Windows/Linux).
+Formerly `esp_manager`, renamed once it grew past ESP-only scope.
 
 ### [`docs/esp_boards/`](docs/esp_boards/) — Board inventory
 Tracks every physical ESP board in this collection: which USB-UART chip it
